@@ -12,7 +12,8 @@
 #   1. Loader. The ISO's loader.conf sets no console, so the kernel would
 #      talk to the framebuffer only. Under UEFI the LOADER itself is on the
 #      serial line (its efi console is the firmware's ConOut), so the
-#      countdown is stopped from here and the serial console is set for
+#      countdown (the conf's VM_QEMU_INSTALL_ARGS asks the loader for one)
+#      is stopped from here and the serial console is set for
 #      this one boot with the variables upstream's loader.exp.inc sets
 #      (boot_serial=YES, comconsole_speed, boot_multicons, then on amd64
 #      console=comconsole), then `boot`. Each loader command is typed with
@@ -269,7 +270,8 @@ while "Type '?' for a list of commands" not in _nb_text():
     if time.time() - _nb_t0 > _NB_LOADER_MAX:
         _nb_fatal("the loader never offered its OK prompt on the serial line "
                   "within %d s (is the firmware UEFI? amd64 needs "
-                  "VM_BIOS=OVMF)" % _NB_LOADER_MAX)
+                  "VM_BIOS=OVMF; did it count down? see "
+                  "VM_QEMU_INSTALL_ARGS)" % _NB_LOADER_MAX)
     if isRunning() != 0:
         log("FATAL: nextbsd installOpts: the VM stopped before the loader")
         sys.exit(1)
